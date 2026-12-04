@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "appTitle": "ScanPro",
+  "scan": "Scan",
+  "files": "Files",
+  "tools": "Tools",
+  "recent": "Recent",
+  "settings": "Settings",
+  "searchDocuments": "Search documents",
+  "scanFirstDocument": "Scan your first document"
+}

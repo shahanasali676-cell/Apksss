@@ -1,0 +1,54 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Prepare Android Gradle wrapper
+        shell: bash
+        run: |
+          if [ ! -f android/gradle/wrapper/gradle-wrapper.jar ]; then
+            flutter create --platforms=android --org com.scanpro --project-name scanpro /tmp/scanpro_host
+            cp /tmp/scanpro_host/android/gradlew android/gradlew
+            cp /tmp/scanpro_host/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
+            chmod +x android/gradlew
+          fi
+
+      - name: Fetch packages
+        run: flutter pub get
+
+      - name: Generate localization classes
+        run: flutter gen-l10n
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Create checksum
+        run: sha256sum build/app/outputs/flutter-apk/app-release.apk > app-release.apk.sha256
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: scanpro-apk
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            app-release.apk.sha256
+          retention-days: 30
+          if-no-files-found: error

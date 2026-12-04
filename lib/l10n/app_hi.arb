@@ -1,0 +1,11 @@
+{
+  "@@locale": "hi",
+  "appTitle": "ScanPro",
+  "scan": "स्कैन",
+  "files": "फ़ाइलें",
+  "tools": "टूल",
+  "recent": "हाल के",
+  "settings": "सेटिंग्स",
+  "searchDocuments": "दस्तावेज़ खोजें",
+  "scanFirstDocument": "अपना पहला दस्तावेज़ स्कैन करें"
+}
